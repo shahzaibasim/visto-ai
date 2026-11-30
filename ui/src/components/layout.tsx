@@ -150,7 +150,7 @@ export function Layout({
                 {initials(me.name)}
               </div>
               <div className="flex min-w-0 flex-col">
-                <span className="text-[13px] font-medium">{me.name}</span>
+                <span className="truncate text-[13px] font-medium">{me.name}</span>
                 {me.kind === 'password' ? (
                   <>
                     <span className="text-xs text-muted">Signed in with a password</span>

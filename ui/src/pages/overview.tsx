@@ -312,7 +312,7 @@ function Dependencies({ health, failed }: { health: Health | null; failed: boole
       {health === null ? (
         failed ? <span className="text-sm text-muted">The dependencies could not be read.</span> : null
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
           {health.dependencies.map((dependency, i) => {
             const words = dependencyWords(dependency, health.now);
             return (
@@ -350,12 +350,17 @@ export function OverviewPage() {
   return (
     <>
       <PageHeader title="Overview" sub={sub}>
-        <Segmented
-          label="Period"
-          options={PERIODS}
-          value={`${days}`}
-          onChange={(value) => setDays(Number(value) as WindowDays)}
-        />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button type="button" onClick={() => setTries((n) => n + 1)}>
+            Refresh
+          </Button>
+          <Segmented
+            label="Period"
+            options={PERIODS}
+            value={`${days}`}
+            onChange={(value) => setDays(Number(value) as WindowDays)}
+          />
+        </div>
       </PageHeader>
       {data === null ? (
         overview.failed ? (
